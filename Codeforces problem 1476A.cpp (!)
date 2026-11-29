@@ -1,0 +1,65 @@
+#include <iostream>
+
+using namespace std;
+
+int Sum(int arr[], int n){
+    int total=0;
+    for(int z=0; z<n; z++){
+        total = total+arr[z];
+    }
+    return total;
+}
+
+int Determine(int arr[], int n){
+    int number =0;
+    for(int z =0; z<n; z++){
+        for(int c=0; c<n; c++){
+            if(arr[z]>arr[c]){
+                int temp = arr[z];
+                arr[z]=arr[c];
+                arr[c]=temp;
+            }
+        }
+    }
+    number = arr[0];
+    return number;
+}
+
+int main(){
+    int tests;
+    cin >> tests;
+    int results[tests];
+    for(int i=0; i<tests; i++){
+        int n, k, index=0;
+        cin >> n >> k;
+        int arr[n];
+        for(int j=0; j<n; j++){
+            arr[j]=0;
+        }
+        arr[0]=1;
+        for(int j=1; j>0; j++){
+            int total = Sum(arr, n);
+            if((total%k)==0){
+                results[i]=Determine(arr, n);
+                break;
+            }
+            else{
+                if(n == 1){
+                  arr[index]+=1;
+                }
+                else{
+                 index++;
+                if(index == n ){
+                    index =0;
+                }
+                arr[index]+=1;
+                }
+                }
+            }
+        }
+
+    for(int i=0; i<tests; i++){
+        cout << results[i] << endl;
+    }
+    return 0;
+}
